@@ -1,0 +1,92 @@
+{
+  "death-stranding": {
+    "image": "asset/death stranding/header.jpg",
+    "title": "Death Stranding",
+    "genre": "Action / Delivery Adventure",
+    "platform": "PC / PlayStation",
+    "year": 2019,
+    "score": 9.1,
+    "blurb": "A lonely cross-country delivery journey where terrain reading and cargo balance become the real combat."
+  },
+  "gta5": {
+    "image": "asset/gta5/header.jpg",
+    "title": "GTA5",
+    "genre": "Open World Action",
+    "platform": "PC / PlayStation / Xbox",
+    "year": 2013,
+    "score": 9.5,
+    "blurb": "A three-character crime epic across a sprawling modern sandbox that still defines the open-world genre."
+  },
+  "senren-banka": {
+    "image": "asset/senrenwanka/header.jpg",
+    "title": "Senren Banka",
+    "genre": "Visual Novel / Romance",
+    "platform": "PC",
+    "year": 2016,
+    "score": 8.7,
+    "blurb": "A stylized visual novel set in a mystical mountain town where four heroines each unlock a very different ending."
+  },
+  "resident-evil-7": {
+    "image": "asset/resident evil/header.jpg",
+    "title": "Resident Evil 7",
+    "genre": "Survival Horror",
+    "platform": "PC / PlayStation / Xbox",
+    "year": 2017,
+    "score": 9.0,
+    "blurb": "A first-person return to survival horror basics, trading spectacle for dread inside one cursed Louisiana estate."
+  },
+  "nier-automata": {
+    "image": "asset/nier/header.jpg",
+    "title": "NieR:Automata",
+    "genre": "Action RPG",
+    "platform": "PC / PlayStation / Xbox / Switch",
+    "year": 2017,
+    "score": 9.3,
+    "blurb": "Razor-sharp action combat wrapped around a melancholic sci-fi story about androids, existence, and identity."
+  },
+  "cyberpunk-2077": {
+    "image": "asset/2077/header.jpg",
+    "title": "Cyberpunk 2077",
+    "genre": "Sci-Fi Open World RPG",
+    "platform": "PC / PlayStation / Xbox",
+    "year": 2020,
+    "score": 9.4,
+    "blurb": "A neon-soaked Night City RPG whose expansion-era polish finally delivers the cinematic ambition it promised."
+  },
+  "elden-ring": {
+    "image": "asset/elden ring/header.jpg",
+    "title": "Elden Ring",
+    "genre": "Action RPG",
+    "platform": "PC / PlayStation / Xbox",
+    "year": 2022,
+    "score": 10.0,
+    "blurb": "FromSoftware's open-world masterpiece, where curiosity, risk, and mythic scale turn exploration into reward."
+  },
+  "stellar-blade": {
+    "image": "asset/stella blade/header.jpg",
+    "title": "Stellar Blade",
+    "genre": "Action Adventure",
+    "platform": "PlayStation",
+    "year": 2024,
+    "score": 8.9,
+    "blurb": "A slick, stylish post-apocalyptic action game built around fluid parry-and-counter swordplay."
+  },
+  "terraria": {
+    "image": "asset/terraria/header.jpg",
+    "title": "Terraria",
+    "genre": "Sandbox Survival Adventure",
+    "platform": "PC / Console / Mobile",
+    "year": 2011,
+    "score": 9.0,
+    "blurb": "An endlessly craftable 2D sandbox packed with biomes, bosses, and secrets that keep rewarding deeper digging."
+  },
+  "apex-legends": {
+    "image": "asset/apex/header.jpg",
+    "title": "Apex Legends",
+    "genre": "Hero Battle Royale FPS",
+    "platform": "PC / PlayStation / Xbox / Switch",
+    "year": 2019,
+    "score": 8.8,
+    "blurb": "A hero-shooter battle royale where legend kits, squad comms, and rotation timing decide every firefight."
+  }
+}

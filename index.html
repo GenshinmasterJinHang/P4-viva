@@ -1,0 +1,572 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS.PLAY | Premium Game Showcase</title>
+  <meta name="description" content="NEXUS.PLAY is a premium cinematic game showcase featuring top-tier titles, trailers, and player reviews.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <span id="top" class="top-anchor" aria-hidden="true"></span>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home-showcase" class="logo" aria-label="NEXUS.PLAY home" data-home-link>NEXUS.<span>PLAY</span></a>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="#home-showcase" data-home-link>Home</a>
+        <a href="#article">Article</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#games">Games</a>
+        <a href="#trailers">Trailers</a>
+        <a href="#submit-review">Submit Review</a>
+      </nav>
+      <button class="nav-toggle" type="button"
+              aria-label="Open navigation menu"
+              aria-controls="sideNav"
+              aria-expanded="false"
+              data-nav-toggle>
+        <img src="asset/icon/hamburger.png" alt="" class="nav-toggle-icon">
+      </button>
+    </div>
+  </header>
+
+  <aside id="sideNav" class="side-nav" aria-label="Primary Navigation" aria-hidden="true">
+    <div class="side-nav-header">
+      <span class="logo">NEXUS.<span>PLAY</span></span>
+      <button class="nav-toggle side-nav-close" type="button"
+              aria-label="Close navigation menu" data-nav-close>
+        <img src="asset/icon/cross.png" alt="" class="nav-toggle-icon">
+      </button>
+    </div>
+    <ul class="side-nav-list">
+      <li style="transition-delay: 0.06s">
+        <a href="#home-showcase" data-home-link>
+          <img src="asset/icon/home.png" alt="" class="nav-icon">
+          <span>Home</span>
+        </a>
+      </li>
+      <li style="transition-delay: 0.11s">
+        <a href="#article">
+          <img src="asset/icon/article.png" alt="" class="nav-icon">
+          <span>Article</span>
+        </a>
+      </li>
+      <li style="transition-delay: 0.16s">
+        <a href="#comparison">
+          <img src="asset/icon/table.png" alt="" class="nav-icon">
+          <span>Comparison</span>
+        </a>
+      </li>
+      <li style="transition-delay: 0.21s">
+        <a href="#games">
+          <img src="asset/icon/game1.png" alt="" class="nav-icon">
+          <span>Games</span>
+        </a>
+      </li>
+      <li style="transition-delay: 0.26s">
+        <a href="#trailers">
+          <img src="asset/icon/trailer.png" alt="" class="nav-icon">
+          <span>Trailers</span>
+        </a>
+      </li>
+      <li style="transition-delay: 0.31s">
+        <a href="#submit-review">
+          <img src="asset/icon/review.png" alt="" class="nav-icon">
+          <span>Submit Review</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <div class="side-nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero hero-container" id="home-showcase">
+      <div class="hero-content">
+        <h1 class="hero-title animate-fade-in">NEXUS.PLAY</h1>
+        <p class="hero-subtitle animate-fade-in delay-1">Premium Game Showcase</p>
+        <p class="hero-description animate-fade-in delay-2">Discover the best in gaming with our curated selection of top-tier titles, cinematic trailers, and in-depth reviews. Experience the future of interactive entertainment at NEXUS.PLAY.</p>
+      </div>
+      <div class="hero-intro-banner" aria-label="Featured cinematic banner">
+        <img src="asset/banner.png" alt="Cinematic cyberpunk banner">
+      </div>
+      <div class="carousel top-showcase-carousel" data-carousel>
+        <button class="carousel-control prev" type="button" aria-label="Previous game" data-carousel-prev>&#10094;</button>
+        <div class="carousel-track" data-carousel-track>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/death stranding/POSTER.jpg" alt="Death Stranding showcase frame">
+            <div class="top-game-content"><p class="genre">Action / Exploration</p><h2>Death Stranding</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/gta5/poster.jpg" alt="GTA5 showcase frame">
+            <div class="top-game-content"><p class="genre">Open World / Crime</p><h2>GTA5</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/senrenwanka/cover.jpg" alt="Senren Banka showcase frame">
+            <div class="top-game-content"><p class="genre">Visual Novel</p><h2>Senren Banka</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/resident evil/resident poster.jpg" alt="Resident Evil 7 showcase frame">
+            <div class="top-game-content"><p class="genre">Survival Horror</p><h2>Resident Evil 7</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/nier/nier.jpg" alt="NieR Automata showcase frame">
+            <div class="top-game-content"><p class="genre">Action RPG</p><h2>NieR:Automata</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/2077/poster.jpg" alt="Cyberpunk 2077 showcase frame">
+            <div class="top-game-content"><p class="genre">Sci-Fi RPG</p><h2>Cyberpunk 2077</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/elden ring/cover.jpg" alt="Elden Ring showcase frame">
+            <div class="top-game-content"><p class="genre">Dark Fantasy</p><h2>Elden Ring</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/stella blade/cover.jpg" alt="Stellar Blade showcase frame">
+            <div class="top-game-content"><p class="genre">Action Adventure</p><h2>Stellar Blade</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/terraria/terrraia.jpg" alt="Terraria showcase frame">
+            <div class="top-game-content"><p class="genre">Sandbox</p><h2>Terraria</h2></div>
+          </article>
+          <article class="carousel-slide top-game-card">
+            <img src="asset/apex/cover.jpg" alt="Apex Legends showcase frame">
+            <div class="top-game-content"><p class="genre">Battle Royale FPS</p><h2>Apex Legends</h2></div>
+          </article>
+        </div>
+        <button class="carousel-control next" type="button" aria-label="Next game" data-carousel-next>&#10095;</button>
+        <div class="carousel-dots" data-carousel-dots aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="featured-article section-panel" id="article" aria-labelledby="article-title">
+      <div class="container">
+        <div class="section-heading split article-slider-heading">
+          <div>
+            <h2 id="article-title">FEATURED EDITORIALS</h2>
+            <p>Five deep-dive highlights from Cyberpunk 2077, NieR:Automata, Death Stranding, Apex Legends, and Elden Ring.</p>
+          </div>
+        </div>
+
+        <div class="article-slider" id="articleSlider" role="region" aria-label="Featured article slider">
+          <button class="article-nav article-prev" type="button" aria-label="Previous article">&#10094;</button>
+
+          <div class="article-viewport">
+            <div class="article-track" data-article-track>
+              <article class="article-slide">
+                <div class="article-layout">
+                  <div class="article-card">
+                    <p class="section-kicker">Featured Editorial</p>
+                    <h3>Cyberpunk 2077: Neon Redemption Arc</h3>
+                    <p>Night City has matured into a polished open-world RPG where quest pacing, build diversity, and combat feedback finally work as one complete loop.</p>
+                    <p>With expansion-era updates, the game now delivers the neon cinematic tone it promised, while keeping exploration dense and rewarding.</p>
+                  </div>
+                  <div class="article-image-wrap">
+                    <img src="asset/2077/article.png.png" alt="Cyberpunk 2077 themed neon city editorial image">
+                  </div>
+                </div>
+              </article>
+
+              <article class="article-slide">
+                <div class="article-layout">
+                  <div class="article-card">
+                    <p class="section-kicker">Featured Editorial</p>
+                    <h3>NieR:Automata: Combat Meets Philosophy</h3>
+                    <p>NieR:Automata blends rapid action combat with reflective storytelling, letting mechanics and narrative reinforce each other instead of pulling apart.</p>
+                    <p>Its route-based structure and iconic soundtrack keep each revisit meaningful, turning repeated spaces into deeper emotional context.</p>
+                  </div>
+                  <div class="article-image-wrap">
+                    <img src="asset/nier/article.png" alt="NieR Automata themed futuristic ruins editorial image">
+                  </div>
+                </div>
+              </article>
+
+              <article class="article-slide">
+                <div class="article-layout">
+                  <div class="article-card">
+                    <p class="section-kicker">Featured Editorial</p>
+                    <h3>Death Stranding: Solitude as Gameplay</h3>
+                    <p>Death Stranding reframes movement as strategy: terrain reading, cargo balance, and route planning become the central challenge.</p>
+                    <p>Its asynchronous online systems add quiet cooperation, making long-distance traversal feel shared without breaking the game's lonely tone.</p>
+                  </div>
+                  <div class="article-image-wrap">
+                    <img src="asset/death stranding/article.png.jpg" alt="Death Stranding themed wilderness editorial image">
+                  </div>
+                </div>
+              </article>
+
+              <article class="article-slide">
+                <div class="article-layout">
+                  <div class="article-card">
+                    <p class="section-kicker">Featured Editorial</p>
+                    <h3>Elden Ring: Open-World Myth in Motion</h3>
+                    <p>Elden Ring rewards curiosity over checklisting, turning map exploration into a cycle of risk, discovery, and meaningful progression.</p>
+                    <p>The Lands Between still stands out for how encounter design, lore fragments, and world scale combine into one coherent mythic journey.</p>
+                  </div>
+                  <div class="article-image-wrap">
+                    <img src="asset/elden ring/article.png" alt="Elden Ring themed dark fantasy editorial image">
+                  </div>
+                </div>
+              </article>
+
+              <article class="article-slide">
+                <div class="article-layout">
+                  <div class="article-card">
+                    <p class="section-kicker">Featured Editorial</p>
+                    <h3>Apex Legends: Team Tempo and Smart Rotations</h3>
+                    <p>Apex Legends shines when squad communication, legend utility, and map rotation timing work together under pressure.</p>
+                    <p>Its seasonal updates keep the meta fresh while preserving the fast readability that makes each engagement tactical and exciting.</p>
+                  </div>
+                  <div class="article-image-wrap">
+                    <img src="asset/apex/PixPin_2026-04-19_21-46-13.png" alt="Apex Legends themed competitive squad editorial image">
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <button class="article-nav article-next" type="button" aria-label="Next article">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="comparison section-panel" id="comparison" aria-labelledby="comparison-title">
+      <div class="container">
+        <div class="section-heading centered">
+          <h2 id="comparison-title">TOP TIER SPECS</h2>
+          <p>Comparing visual ambition and technical performance across all featured titles.</p>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="Game Comparison Table" tabindex="0">
+          <table>
+            <caption class="table-caption">Featured Game Comparison Overview</caption>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>Platform</th>
+                <th>Release Year</th>
+                <th>Visual Style</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-game-key="death-stranding"><td>Death Stranding</td><td>Action / Delivery Adventure</td><td>PC / PlayStation</td><td>2019</td><td>Photoreal Terrain Cinematics</td><td class="score">9.1</td></tr>
+              <tr data-game-key="gta5"><td>GTA5</td><td>Open World Action</td><td>PC / PlayStation / Xbox</td><td>2013</td><td>Urban Sandbox Realism</td><td class="score">9.5</td></tr>
+              <tr data-game-key="senren-banka"><td>Senren Banka</td><td>Visual Novel / Romance</td><td>PC</td><td>2016</td><td>Anime Stylized Narrative Art</td><td class="score">8.7</td></tr>
+              <tr data-game-key="resident-evil-7"><td>Resident Evil 7</td><td>Survival Horror</td><td>PC / PlayStation / Xbox</td><td>2017</td><td>Claustrophobic Horror Realism</td><td class="score">9.0</td></tr>
+              <tr data-game-key="nier-automata"><td>NieR:Automata</td><td>Action RPG</td><td>PC / PlayStation / Xbox / Switch</td><td>2017</td><td>Dystopian Sci-Fi Poetry</td><td class="score">9.3</td></tr>
+              <tr data-game-key="cyberpunk-2077"><td>Cyberpunk 2077</td><td>Sci-Fi Open World RPG</td><td>PC / PlayStation / Xbox</td><td>2020</td><td>Neon City + Path Tracing</td><td class="score">9.4</td></tr>
+              <tr class="top-pick" data-game-key="elden-ring"><td>Elden Ring <span class="table-badge">Top Pick</span></td><td>Action RPG</td><td>PC / PlayStation / Xbox</td><td>2022</td><td>Mythic Dark Fantasy</td><td class="score">10.0</td></tr>
+              <tr data-game-key="stellar-blade"><td>Stellar Blade</td><td>Action Adventure</td><td>PlayStation</td><td>2024</td><td>Stylized Sci-Fi Combat</td><td class="score">8.9</td></tr>
+              <tr data-game-key="terraria"><td>Terraria</td><td>Sandbox Survival Adventure</td><td>PC / Console / Mobile</td><td>2011</td><td>Pixel Art Exploration</td><td class="score">9.0</td></tr>
+              <tr data-game-key="apex-legends"><td>Apex Legends</td><td>Hero Battle Royale FPS</td><td>PC / PlayStation / Xbox / Switch</td><td>2019</td><td>Fast Tactical Futurism</td><td class="score">8.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scrollbar" data-table-scrollbar aria-hidden="true">
+          <div class="table-scrollbar-track">
+            <div class="table-scrollbar-thumb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library section-panel featured-slider" id="games" aria-labelledby="library-title">
+      <div class="container">
+        <div class="section-heading split">
+          <div>
+            <h2 id="library-title">FEATURED LIBRARY</h2>
+            <p>Click left or right side to rotate the cinematic coverflow showcase.</p>
+          </div>
+        </div>
+
+        <div id="sliderFrame" class="slider-frame" role="region" aria-label="Featured game coverflow slider">
+          <article class="slide-card">
+            <img src="asset/death stranding/header.jpg" alt="Death Stranding poster">
+            <div class="slide-meta"><p class="slide-tag">Action / Exploration</p><h3>Death Stranding</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/gta5/header.jpg" alt="GTA5 poster">
+            <div class="slide-meta"><p class="slide-tag">Open World / Crime</p><h3>GTA5</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/senrenwanka/header.jpg" alt="Senren Banka poster">
+            <div class="slide-meta"><p class="slide-tag">Visual Novel</p><h3>Senren Banka</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/resident evil/header.jpg" alt="Resident Evil 7 poster">
+            <div class="slide-meta"><p class="slide-tag">Survival Horror</p><h3>Resident Evil 7</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/nier/header.jpg" alt="NieR Automata poster">
+            <div class="slide-meta"><p class="slide-tag">Action RPG</p><h3>NieR:Automata</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/2077/header.jpg" alt="Cyberpunk 2077 poster">
+            <div class="slide-meta"><p class="slide-tag">Sci-Fi RPG</p><h3>Cyberpunk 2077</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/elden ring/header.jpg" alt="Elden Ring poster">
+            <div class="slide-meta"><p class="slide-tag">Dark Fantasy</p><h3>Elden Ring</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/stella blade/header.jpg" alt="Stellar Blade poster">
+            <div class="slide-meta"><p class="slide-tag">Action Adventure</p><h3>Stellar Blade</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/terraria/header.jpg" alt="Terraria poster">
+            <div class="slide-meta"><p class="slide-tag">Sandbox</p><h3>Terraria</h3></div>
+          </article>
+          <article class="slide-card">
+            <img src="asset/apex/header.jpg" alt="Apex Legends poster">
+            <div class="slide-meta"><p class="slide-tag">Battle Royale FPS</p><h3>Apex Legends</h3></div>
+          </article>
+        </div>
+        <p class="slider-hint">LEFT half: previous game | RIGHT half: next game</p>
+      </div>
+    </section>
+
+    <section class="trailers trailer-showcase section-panel" id="trailers" aria-labelledby="trailers-title">
+      <div class="container">
+        <header class="trailer-section-header section-heading">
+          <h2 id="trailers-title">CINEMATIC TRAILERS</h2>
+          <p>Premium 3D trailer gallery. Click the left or right half of the stage to navigate.</p>
+        </header>
+
+        <div class="video-slider-frame" id="videoSliderFrame" role="region" aria-label="Cinematic trailer showcase">
+          <div class="video-track">
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/death stranding/horizon poster.jpg" alt="Death Stranding trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/death stranding/horizon poster.jpg">
+                  <source src="asset/death stranding/PixPin_2026-04-15_14-55-01.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Death Stranding Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Death Stranding Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Official Trailer</p>
+                  <h3>Death Stranding Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/gta5/horizon poster.jpg" alt="GTA5 trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/gta5/horizon poster.jpg">
+                  <source src="asset/gta5/PixPin_2026-04-19_21-11-18.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play GTA5 Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for GTA5 Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Gameplay Trailer</p>
+                  <h3>GTA5 Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/senrenwanka/horizon poster.jpg" alt="Senren Banka trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/senrenwanka/horizon poster.jpg">
+                  <source src="asset/senrenwanka/PixPin_2026-04-19_20-18-52.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Senren Banka Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Senren Banka Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Teaser Trailer</p>
+                  <h3>Senren Banka Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/resident evil/horizon poster.jpg" alt="Resident Evil 7 trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/resident evil/horizon poster.jpg">
+                  <source src="asset/resident evil/PixPin_2026-04-19_21-22-39.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Resident Evil 7 Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Resident Evil 7 Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Horror Trailer</p>
+                  <h3>Resident Evil 7 Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/nier/horizon poster.jpg" alt="NieR:Automata trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/nier/horizon poster.jpg">
+                  <source src="asset/nier/PixPin_2026-04-19_20-46-15.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play NieR Automata Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for NieR:Automata Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Official Trailer</p>
+                  <h3>NieR:Automata Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/2077/horizon poster.jpg" alt="Cyberpunk 2077 trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/2077/horizon poster.jpg">
+                  <source src="asset/2077/PixPin_2026-04-19_21-28-30.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Cyberpunk 2077 Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Cyberpunk 2077 Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Official Trailer</p>
+                  <h3>Cyberpunk 2077 Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/elden ring/horizon poster.jpeg" alt="Elden Ring trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/elden ring/horizon poster.jpeg">
+                  <source src="asset/elden ring/PixPin_2026-04-19_20-14-53.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Elden Ring Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Elden Ring Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Story Reveal</p>
+                  <h3>Elden Ring Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/stella blade/horizon poster.jpg" alt="Stellar Blade trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/stella blade/horizon poster.jpg">
+                  <source src="asset/stella blade/PixPin_2026-04-19_21-06-52.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Stellar Blade Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Stellar Blade Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Launch Trailer</p>
+                  <h3>Stellar Blade Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/terraria/horizon poster.jpg" alt="Terraria trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/terraria/horizon poster.jpg">
+                  <source src="asset/terraria/PixPin_2026-04-19_21-38-52.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Terraria Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Terraria Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Gameplay Trailer</p>
+                  <h3>Terraria Trailer</h3>
+                </div>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-card-media">
+                <img src="asset/apex/horizon poster.jpg" alt="Apex Legends trailer poster">
+                <video class="video-player" controls playsinline preload="none" poster="asset/apex/horizon poster.jpg">
+                  <source src="asset/apex/PixPin_2026-04-19_21-42-38.webview.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-card-overlay" aria-hidden="true"></div>
+                <button class="video-play-button" type="button" aria-label="Play Apex Legends Trailer"><span class="play-glyph">&#9654;</span></button>
+                <button class="video-fullscreen-button" type="button" aria-label="Enter fullscreen for Apex Legends Trailer"><span class="video-fullscreen-label">FULL</span></button>
+                <div class="video-card-meta">
+                  <p class="video-card-category">Season Trailer</p>
+                  <h3>Apex Legends Trailer</h3>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="review section-panel" id="submit-review" aria-labelledby="review-title">
+      <div class="container">
+        <div class="review-layout">
+          <aside class="review-info">
+            <h2 id="review-title">SUBMIT PLAYER REVIEW</h2>
+            <p>Your voice helps shape our spotlight list. Share your complete review to highlight gameplay, atmosphere, and narrative quality for the NEXUS.PLAY community.</p>
+            <ol><li>Select the title you completed.</li><li>Choose an overall score from 1 to 5.</li><li>Write a detailed spoiler-safe review.</li></ol>
+          </aside>
+
+          <div class="review-form-panel">
+            <form action="#" method="post" class="review-form" autocomplete="on" novalidate>
+              <div class="form-error-summary" role="alert" aria-live="polite" hidden></div>
+              <div class="form-row two-col">
+                <div class="field-group"><label for="gamer-tag">Gamer Tag</label><input id="gamer-tag" name="gamer-tag" type="text" placeholder="e.g. NeoKnight99" autocomplete="nickname" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required></div>
+                <div class="field-group"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="player@example.com" autocomplete="email" required></div>
+              </div>
+
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="game-title">Select Game to Review</label>
+                  <select id="game-title" name="game-title" required>
+                    <option value="" selected disabled>Choose a title...</option>
+                    <option value="death-stranding">Death Stranding</option><option value="gta-v">Grand Theft Auto V</option><option value="senren-banka">Senren Banka</option><option value="resident-evil-7">Resident Evil 7</option><option value="nier-automata">NieR:Automata</option><option value="cyberpunk-2077">Cyberpunk 2077</option><option value="elden-ring">Elden Ring</option><option value="stellar-blade">Stellar Blade</option><option value="terraria">Terraria</option><option value="apex-legends">Apex Legends</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="form-row rating-group"><legend>Overall Rating</legend><div class="rating-options"><label><input type="radio" name="rating" value="1" required><span>1</span></label><label><input type="radio" name="rating" value="2"><span>2</span></label><label><input type="radio" name="rating" value="3"><span>3</span></label><label><input type="radio" name="rating" value="4"><span>4</span></label><label><input type="radio" name="rating" value="5"><span>5</span></label></div></fieldset>
+
+              <div class="form-row"><div class="field-group"><label for="review-text">Your Review</label><textarea id="review-text" name="review-text" rows="6" placeholder="Discuss the gameplay loop, visual quality, pacing, and standout moments..." autocomplete="off" minlength="30" maxlength="900" required></textarea></div></div>
+
+              <div class="form-row checkbox-row"><label class="checkbox-label" for="spoilers"><input id="spoilers" name="spoilers" type="checkbox"><span>Contains spoilers for major story events.</span></label></div>
+              <button type="submit" class="btn btn-primary submit-btn">Publish Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-labelledby="footer-title">
+    <div class="container">
+      <h2 id="footer-title" class="sr-only">Footer</h2>
+      <div class="footer-grid">
+        <section><h3 class="logo">NEXUS.<span>PLAY</span></h3><p>A premium cinematic game showcase spotlighting visual excellence, audio design, and unforgettable storytelling.</p></section>
+        <section><h3>EXPLORE</h3><ul><li><a href="#home-showcase" data-home-link>Home</a></li><li><a href="#article">Featured Review</a></li><li><a href="#games">Game Library</a></li><li><a href="#trailers">Cinematic Trailers</a></li></ul></section>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 NEXUS.PLAY. All rights reserved.</p><p>Built entirely with Semantic HTML5 &amp; CSS</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
