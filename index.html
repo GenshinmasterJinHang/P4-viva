@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEXUS.PLAY | Premium Game Showcase</title>
   <meta name="description" content="NEXUS.PLAY is a premium cinematic game showcase featuring top-tier titles, trailers, and player reviews.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <span id="top" class="top-anchor" aria-hidden="true"></span>
 
-  <header class="site-header">
+  <header class="site-header navbar navbar-expand-lg sticky-top">
     <div class="container nav-wrap">
       <a href="#home-showcase" class="logo" aria-label="NEXUS.PLAY home" data-home-link>NEXUS.<span>PLAY</span></a>
       <nav class="top-nav" aria-label="Primary Navigation">
@@ -24,17 +22,19 @@
         <a href="#trailers">Trailers</a>
         <a href="#submit-review">Submit Review</a>
       </nav>
-      <button class="nav-toggle" type="button"
+      <button class="nav-toggle navbar-toggler" type="button"
               aria-label="Open navigation menu"
               aria-controls="sideNav"
               aria-expanded="false"
+              data-bs-toggle="collapse"
+              data-bs-target="#sideNav"
               data-nav-toggle>
         <img src="asset/icon/hamburger.png" alt="" class="nav-toggle-icon">
       </button>
     </div>
   </header>
 
-  <aside id="sideNav" class="side-nav" aria-label="Primary Navigation" aria-hidden="true">
+  <aside id="sideNav" class="side-nav collapse navbar-collapse" aria-label="Primary Navigation" aria-hidden="true">
     <div class="side-nav-header">
       <span class="logo">NEXUS.<span>PLAY</span></span>
       <button class="nav-toggle side-nav-close" type="button"
@@ -237,41 +237,150 @@
 
     <section class="comparison section-panel" id="comparison" aria-labelledby="comparison-title">
       <div class="container">
-        <div class="section-heading centered">
+        <div class="section-heading centered comparison-heading">
           <h2 id="comparison-title">TOP TIER SPECS</h2>
           <p>Comparing visual ambition and technical performance across all featured titles.</p>
+          <p>Quick notes on gameplay style, strengths, and player appeal across six featured titles.</p>
+          <button class="table-toggle" type="button" data-table-toggle aria-expanded="false" aria-controls="comparisonTablePanel">
+            <span class="table-toggle-label">Show Table</span>
+            <span class="table-toggle-icon" aria-hidden="true"></span>
+          </button>
         </div>
 
-        <div class="table-wrap" role="region" aria-label="Game Comparison Table" tabindex="0">
-          <table>
-            <caption class="table-caption">Featured Game Comparison Overview</caption>
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Genre</th>
-                <th>Platform</th>
-                <th>Release Year</th>
-                <th>Visual Style</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-game-key="death-stranding"><td>Death Stranding</td><td>Action / Delivery Adventure</td><td>PC / PlayStation</td><td>2019</td><td>Photoreal Terrain Cinematics</td><td class="score">9.1</td></tr>
-              <tr data-game-key="gta5"><td>GTA5</td><td>Open World Action</td><td>PC / PlayStation / Xbox</td><td>2013</td><td>Urban Sandbox Realism</td><td class="score">9.5</td></tr>
-              <tr data-game-key="senren-banka"><td>Senren Banka</td><td>Visual Novel / Romance</td><td>PC</td><td>2016</td><td>Anime Stylized Narrative Art</td><td class="score">8.7</td></tr>
-              <tr data-game-key="resident-evil-7"><td>Resident Evil 7</td><td>Survival Horror</td><td>PC / PlayStation / Xbox</td><td>2017</td><td>Claustrophobic Horror Realism</td><td class="score">9.0</td></tr>
-              <tr data-game-key="nier-automata"><td>NieR:Automata</td><td>Action RPG</td><td>PC / PlayStation / Xbox / Switch</td><td>2017</td><td>Dystopian Sci-Fi Poetry</td><td class="score">9.3</td></tr>
-              <tr data-game-key="cyberpunk-2077"><td>Cyberpunk 2077</td><td>Sci-Fi Open World RPG</td><td>PC / PlayStation / Xbox</td><td>2020</td><td>Neon City + Path Tracing</td><td class="score">9.4</td></tr>
-              <tr class="top-pick" data-game-key="elden-ring"><td>Elden Ring <span class="table-badge">Top Pick</span></td><td>Action RPG</td><td>PC / PlayStation / Xbox</td><td>2022</td><td>Mythic Dark Fantasy</td><td class="score">10.0</td></tr>
-              <tr data-game-key="stellar-blade"><td>Stellar Blade</td><td>Action Adventure</td><td>PlayStation</td><td>2024</td><td>Stylized Sci-Fi Combat</td><td class="score">8.9</td></tr>
-              <tr data-game-key="terraria"><td>Terraria</td><td>Sandbox Survival Adventure</td><td>PC / Console / Mobile</td><td>2011</td><td>Pixel Art Exploration</td><td class="score">9.0</td></tr>
-              <tr data-game-key="apex-legends"><td>Apex Legends</td><td>Hero Battle Royale FPS</td><td>PC / PlayStation / Xbox / Switch</td><td>2019</td><td>Fast Tactical Futurism</td><td class="score">8.8</td></tr>
-            </tbody>
-          </table>
+        <div class="table-collapse" id="comparisonTablePanel" data-table-collapse aria-hidden="true">
+          <div class="table-collapse-inner">
+            <div class="table-wrap" role="region" aria-label="Game Comparison Table" tabindex="0">
+              <table>
+                <caption class="table-caption">Featured Game Comparison Overview</caption>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Genre</th>
+                    <th>Platform</th>
+                    <th>Release Year</th>
+                    <th>Visual Style</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-game-key="death-stranding"><td>Death Stranding</td><td>Action / Delivery Adventure</td><td>PC / PlayStation</td><td>2019</td><td>Photoreal Terrain Cinematics</td><td class="score">9.1</td></tr>
+                  <tr data-game-key="gta5"><td>GTA5</td><td>Open World Action</td><td>PC / PlayStation / Xbox</td><td>2013</td><td>Urban Sandbox Realism</td><td class="score">9.5</td></tr>
+                  <tr data-game-key="senren-banka"><td>Senren Banka</td><td>Visual Novel / Romance</td><td>PC</td><td>2016</td><td>Anime Stylized Narrative Art</td><td class="score">8.7</td></tr>
+                  <tr data-game-key="resident-evil-7"><td>Resident Evil 7</td><td>Survival Horror</td><td>PC / PlayStation / Xbox</td><td>2017</td><td>Claustrophobic Horror Realism</td><td class="score">9.0</td></tr>
+                  <tr data-game-key="nier-automata"><td>NieR:Automata</td><td>Action RPG</td><td>PC / PlayStation / Xbox / Switch</td><td>2017</td><td>Dystopian Sci-Fi Poetry</td><td class="score">9.3</td></tr>
+                  <tr data-game-key="cyberpunk-2077"><td>Cyberpunk 2077</td><td>Sci-Fi Open World RPG</td><td>PC / PlayStation / Xbox</td><td>2020</td><td>Neon City + Path Tracing</td><td class="score">9.4</td></tr>
+                  <tr class="top-pick" data-game-key="elden-ring"><td>Elden Ring <span class="table-badge">Top Pick</span></td><td>Action RPG</td><td>PC / PlayStation / Xbox</td><td>2022</td><td>Mythic Dark Fantasy</td><td class="score">10.0</td></tr>
+                  <tr data-game-key="stellar-blade"><td>Stellar Blade</td><td>Action Adventure</td><td>PlayStation</td><td>2024</td><td>Stylized Sci-Fi Combat</td><td class="score">8.9</td></tr>
+                  <tr data-game-key="terraria"><td>Terraria</td><td>Sandbox Survival Adventure</td><td>PC / Console / Mobile</td><td>2011</td><td>Pixel Art Exploration</td><td class="score">9.0</td></tr>
+                  <tr data-game-key="apex-legends"><td>Apex Legends</td><td>Hero Battle Royale FPS</td><td>PC / PlayStation / Xbox / Switch</td><td>2019</td><td>Fast Tactical Futurism</td><td class="score">8.8</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-scrollbar" data-table-scrollbar aria-hidden="true">
+              <div class="table-scrollbar-track">
+                <div class="table-scrollbar-thumb"></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="table-scrollbar" data-table-scrollbar aria-hidden="true">
-          <div class="table-scrollbar-track">
-            <div class="table-scrollbar-thumb"></div>
+
+        <div class="comparison-insights" aria-label="Game Insights">
+          <div class="accordion game-accordion" id="gameAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="headingDeathStranding">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDeathStranding" aria-expanded="true" aria-controls="collapseDeathStranding">
+                Death Stranding
+              </button>
+            </h3>
+            <div id="collapseDeathStranding" class="accordion-collapse collapse show" aria-labelledby="headingDeathStranding" data-bs-parent="#gameAccordion">
+              <div class="accordion-body">
+                <div class="accordion-insight">
+                  <img src="asset/death stranding/horizon poster.jpg" alt="Death Stranding cinematic landscape">
+                  <p>A slow-burn exploration adventure built around route planning, delivery tension, and quiet online cooperation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="headingGta5">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGta5" aria-expanded="false" aria-controls="collapseGta5">
+                GTA5
+              </button>
+            </h3>
+            <div id="collapseGta5" class="accordion-collapse collapse" aria-labelledby="headingGta5" data-bs-parent="#gameAccordion">
+              <div class="accordion-body">
+                <div class="accordion-insight">
+                  <img src="asset/gta5/horizon poster.jpg" alt="GTA5 city action scene">
+                  <p>A large urban sandbox with mission variety, open-world freedom, strong pacing, and long-lasting online appeal.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="headingNier">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNier" aria-expanded="false" aria-controls="collapseNier">
+                NieR:Automata
+              </button>
+            </h3>
+            <div id="collapseNier" class="accordion-collapse collapse" aria-labelledby="headingNier" data-bs-parent="#gameAccordion">
+              <div class="accordion-body">
+                <div class="accordion-insight">
+                  <img src="asset/nier/horizon poster.jpg" alt="NieR Automata futuristic ruins">
+                  <p>A stylish action RPG where fast combat, route-based storytelling, and music create a memorable emotional arc.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="headingCyberpunk">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCyberpunk" aria-expanded="false" aria-controls="collapseCyberpunk">
+                Cyberpunk 2077
+              </button>
+            </h3>
+            <div id="collapseCyberpunk" class="accordion-collapse collapse" aria-labelledby="headingCyberpunk" data-bs-parent="#gameAccordion">
+              <div class="accordion-body">
+                <div class="accordion-insight">
+                  <img src="asset/2077/horizon poster.jpg" alt="Cyberpunk 2077 neon city scene">
+                  <p>A neon sci-fi RPG focused on character builds, cinematic quests, dense city exploration, and atmospheric world design.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="headingEldenRing">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEldenRing" aria-expanded="false" aria-controls="collapseEldenRing">
+                Elden Ring
+              </button>
+            </h3>
+            <div id="collapseEldenRing" class="accordion-collapse collapse" aria-labelledby="headingEldenRing" data-bs-parent="#gameAccordion">
+              <div class="accordion-body">
+                <div class="accordion-insight">
+                  <img src="asset/elden ring/horizon poster.jpeg" alt="Elden Ring dark fantasy landscape">
+                  <p>A dark fantasy action RPG that rewards curiosity, build experimentation, boss mastery, and environmental discovery.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="headingApex">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseApex" aria-expanded="false" aria-controls="collapseApex">
+                Apex Legends
+              </button>
+            </h3>
+            <div id="collapseApex" class="accordion-collapse collapse" aria-labelledby="headingApex" data-bs-parent="#gameAccordion">
+              <div class="accordion-body">
+                <div class="accordion-insight">
+                  <img src="asset/apex/horizon poster.jpg" alt="Apex Legends squad action scene">
+                  <p>A team-based battle royale where legend abilities, rotation timing, aim skill, and squad communication decide fights.</p>
+                </div>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -517,37 +626,96 @@
 
     <section class="review section-panel" id="submit-review" aria-labelledby="review-title">
       <div class="container">
-        <div class="review-layout">
+        <div class="review-layout" id="reviewApp" v-cloak>
           <aside class="review-info">
             <h2 id="review-title">SUBMIT PLAYER REVIEW</h2>
             <p>Your voice helps shape our spotlight list. Share your complete review to highlight gameplay, atmosphere, and narrative quality for the NEXUS.PLAY community.</p>
-            <ol><li>Select the title you completed.</li><li>Choose an overall score from 1 to 5.</li><li>Write a detailed spoiler-safe review.</li></ol>
+            <ol><li v-for="step in reviewSteps" v-bind:key="step">{{ step }}</li></ol>
           </aside>
 
           <div class="review-form-panel">
-            <form action="#" method="post" class="review-form" autocomplete="on" novalidate>
-              <div class="form-error-summary" role="alert" aria-live="polite" hidden></div>
+            <form action="#" method="post" class="review-form" autocomplete="on" novalidate data-vue-managed v-on:submit.prevent="submitReview" v-on:reset.prevent="resetForm">
+              <div class="form-error-summary" role="alert" aria-live="polite" v-if="submitted && errorList.length">
+                <p>Please fix the following fields before submitting:</p>
+                <ul>
+                  <li v-for="message in errorList" v-bind:key="message">{{ message }}</li>
+                </ul>
+              </div>
+              <div class="form-success-summary" role="status" aria-live="polite" v-else-if="successMessage">
+                {{ successMessage }}
+              </div>
+              <div class="selected-game-strip" v-else-if="selectedGame">
+                <strong>{{ selectedGame.title }}</strong>
+                <span>{{ selectedGame.genre }}</span>
+                <span>{{ selectedGame.platform }}</span>
+                <span>{{ selectedGame.score }} / 10</span>
+              </div>
+              <div class="selected-game-strip muted" v-else>
+                Choose a game to unlock a quick reference line for your review.
+              </div>
+
               <div class="form-row two-col">
-                <div class="field-group"><label for="gamer-tag">Gamer Tag</label><input id="gamer-tag" name="gamer-tag" type="text" placeholder="e.g. NeoKnight99" autocomplete="nickname" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required></div>
-                <div class="field-group"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="player@example.com" autocomplete="email" required></div>
+                <div class="field-group">
+                  <label for="gamer-tag">Gamer Tag</label>
+                  <input id="gamer-tag" name="gamer-tag" type="text" placeholder="e.g. NeoKnight99" autocomplete="nickname" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required v-model.trim="form.gamerTag" v-bind:class="fieldClass('gamerTag')" v-bind:aria-invalid="shouldShowError('gamerTag') ? 'true' : 'false'" v-on:blur="markTouched('gamerTag')">
+                  <p class="field-error-message" v-show="shouldShowError('gamerTag')">{{ fieldMessages.gamerTag }}</p>
+                </div>
+                <div class="field-group">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="player@example.com" autocomplete="email" required v-model.trim="form.email" v-bind:class="fieldClass('email')" v-bind:aria-invalid="shouldShowError('email') ? 'true' : 'false'" v-on:blur="markTouched('email')">
+                  <p class="field-error-message" v-show="shouldShowError('email')">{{ fieldMessages.email }}</p>
+                </div>
               </div>
 
               <div class="form-row">
                 <div class="field-group">
                   <label for="game-title">Select Game to Review</label>
-                  <select id="game-title" name="game-title" required>
-                    <option value="" selected disabled>Choose a title...</option>
-                    <option value="death-stranding">Death Stranding</option><option value="gta-v">Grand Theft Auto V</option><option value="senren-banka">Senren Banka</option><option value="resident-evil-7">Resident Evil 7</option><option value="nier-automata">NieR:Automata</option><option value="cyberpunk-2077">Cyberpunk 2077</option><option value="elden-ring">Elden Ring</option><option value="stellar-blade">Stellar Blade</option><option value="terraria">Terraria</option><option value="apex-legends">Apex Legends</option>
+                  <select id="game-title" name="game-title" required v-model="form.gameTitle" v-bind:class="fieldClass('gameTitle')" v-bind:aria-invalid="shouldShowError('gameTitle') ? 'true' : 'false'" v-on:change="markTouched('gameTitle')">
+                    <option value="" disabled>Choose a title...</option>
+                    <option v-for="game in games" v-bind:key="game.key" v-bind:value="game.key">{{ game.title }}</option>
                   </select>
+                  <p class="field-error-message" v-show="shouldShowError('gameTitle')">{{ fieldMessages.gameTitle }}</p>
                 </div>
               </div>
 
-              <fieldset class="form-row rating-group"><legend>Overall Rating</legend><div class="rating-options"><label><input type="radio" name="rating" value="1" required><span>1</span></label><label><input type="radio" name="rating" value="2"><span>2</span></label><label><input type="radio" name="rating" value="3"><span>3</span></label><label><input type="radio" name="rating" value="4"><span>4</span></label><label><input type="radio" name="rating" value="5"><span>5</span></label></div></fieldset>
+              <fieldset class="form-row rating-group" v-bind:class="fieldClass('rating')" v-bind:aria-invalid="shouldShowError('rating') ? 'true' : 'false'">
+                <legend>Overall Rating</legend>
+                <div class="rating-options">
+                  <label v-for="score in ratings" v-bind:key="score">
+                    <input type="radio" name="rating" v-bind:value="score" required v-model="form.rating" v-on:change="markTouched('rating')">
+                    <span>{{ score }}</span>
+                  </label>
+                </div>
+                <p class="field-error-message" v-show="shouldShowError('rating')">{{ fieldMessages.rating }}</p>
+              </fieldset>
 
-              <div class="form-row"><div class="field-group"><label for="review-text">Your Review</label><textarea id="review-text" name="review-text" rows="6" placeholder="Discuss the gameplay loop, visual quality, pacing, and standout moments..." autocomplete="off" minlength="30" maxlength="900" required></textarea></div></div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="review-text">Your Review</label>
+                  <textarea id="review-text" name="review-text" rows="6" placeholder="Discuss the gameplay loop, visual quality, pacing, and standout moments..." autocomplete="off" minlength="30" maxlength="900" required v-model="form.reviewText" v-bind:class="fieldClass('reviewText')" v-bind:aria-invalid="shouldShowError('reviewText') ? 'true' : 'false'" v-on:input="markTouched('reviewText')"></textarea>
+                  <div class="review-progress" aria-hidden="true" v-show="form.reviewText.length > 0">
+                    <span v-bind:style="{ width: reviewProgress + '%' }"></span>
+                  </div>
+                  <p class="review-counter" v-bind:class="reviewCounterClass" v-show="form.reviewText.length > 0">{{ form.reviewText.length }} / {{ limits.reviewMax }} characters</p>
+                  <p class="field-error-message" v-show="shouldShowError('reviewText')">{{ fieldMessages.reviewText }}</p>
+                </div>
+              </div>
 
-              <div class="form-row checkbox-row"><label class="checkbox-label" for="spoilers"><input id="spoilers" name="spoilers" type="checkbox"><span>Contains spoilers for major story events.</span></label></div>
-              <button type="submit" class="btn btn-primary submit-btn">Publish Review</button>
+              <div class="form-row checkbox-row">
+                <label class="checkbox-label" for="spoilers"><input id="spoilers" name="spoilers" type="checkbox" v-model="form.hasSpoilers"><span>Contains spoilers for major story events.</span></label>
+                <p class="spoiler-warning" v-show="form.hasSpoilers">Spoiler reviews are accepted, but keep major story reveals out of the opening sentence.</p>
+              </div>
+              <button type="submit" class="btn btn-primary submit-btn" v-bind:disabled="submitted && errorList.length > 0" v-bind:class="{ 'is-ready': canPublish }">Publish Review</button>
+              <button type="reset" class="review-reset-btn" v-show="hasStarted">Reset form</button>
+
+              <div class="recent-review-list" v-if="recentReviews.length">
+                <h3>Recent Session Reviews</h3>
+                <article v-for="review in recentReviews" v-bind:key="review.id">
+                  <strong>{{ review.gameTitle }}</strong>
+                  <span>{{ review.rating }} / 5 by {{ review.gamerTag }}</span>
+                  <p>{{ reviewExcerpt(review.text) }}</p>
+                </article>
+              </div>
             </form>
           </div>
         </div>
@@ -566,6 +734,8 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

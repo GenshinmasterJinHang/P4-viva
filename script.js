@@ -1,5 +1,4 @@
 (function () {
-  // ========= Shared helpers =========
 
   function createMod(total) {
     return function (value) {
@@ -35,13 +34,12 @@
           if (event.target.closest(ignoreSelectorList[i])) return;
         }
       }
-      var rect = frame.getBoundingClientRect(); // Creative Thing: getBoundingClientRect
+      var rect = frame.getBoundingClientRect();
       if (event.clientX - rect.left < rect.width / 2) onPrev(); else onNext();
     });
   }
 
   function createAutoAdvance(root, onAdvance, delay) {
-    // Creative Thing: setInterval / clearInterval for auto-advance timer
     var timerId = null;
     var hoverPaused = false;
     var manualPaused = false;
@@ -73,14 +71,12 @@
     };
   }
 
-  // ========= Page chrome =========
 
   function initScrollProgress() {
     var bar = document.querySelector(".scroll-progress");
     if (!bar) return;
     function update() {
       var doc = document.documentElement;
-      // Creative Thing: scrollHeight / clientHeight / scrollTop
       var height = doc.scrollHeight - doc.clientHeight;
       var ratio = height > 0 ? (doc.scrollTop || document.body.scrollTop) / height : 0;
       bar.style.transform = "scaleX(" + ratio + ")";
@@ -113,7 +109,6 @@
       var trigger = window.innerHeight * 0.35;
       var activeHref = entries[0].href;
       entries.forEach(function (entry) {
-        // Creative Thing: getBoundingClientRect
         if (entry.section.getBoundingClientRect().top <= trigger) activeHref = entry.href;
       });
       entries.forEach(function (entry) {
@@ -144,6 +139,32 @@
       if (topNav) topNav.classList.toggle("nav-hidden", open && window.innerWidth > 1024);
     }
 
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      var collapse = window.bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false });
+
+      function closePanel() {
+        collapse.hide();
+      }
+
+      panel.addEventListener("show.bs.collapse", function () { setOpen(true); });
+      panel.addEventListener("shown.bs.collapse", function () { setOpen(true); });
+      panel.addEventListener("hide.bs.collapse", function () { setOpen(false); });
+      panel.addEventListener("hidden.bs.collapse", function () { setOpen(false); });
+
+      if (closeBtn) closeBtn.addEventListener("click", closePanel);
+      backdrop.addEventListener("click", closePanel);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanel(); });
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 1024) closePanel();
+      });
+      panel.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", closePanel);
+      });
+
+      setOpen(panel.classList.contains("show"));
+      return;
+    }
+
     toggle.addEventListener("click", function () { setOpen(!panel.classList.contains("open")); });
     if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false); });
     backdrop.addEventListener("click", function () { setOpen(false); });
@@ -156,7 +177,6 @@
     });
   }
 
-  // ========= Article slider =========
 
   function initArticleSlider() {
     var slider = document.getElementById("articleSlider");
@@ -171,7 +191,6 @@
     var autoAdvance = null;
 
     if (total > 1) {
-      // Creative Thing: cloneNode + insertBefore/appendChild for seamless loop
       var firstClone = slides[0].cloneNode(true);
       var lastClone = slides[total - 1].cloneNode(true);
       firstClone.setAttribute("aria-hidden", "true");
@@ -198,7 +217,6 @@
     if (prevBtn) prevBtn.addEventListener("click", function () { go(-1, false); });
     if (nextBtn) nextBtn.addEventListener("click", function () { go(1, false); });
 
-    // Creative Thing: transitionend for seamless loop jump-back
     track.addEventListener("transitionend", function (event) {
       if (event.target !== track || event.propertyName !== "transform") return;
       if (total > 1) {
@@ -226,7 +244,6 @@
     };
   }
 
-  // ========= Coverflow core =========
 
   function initCoverflow(frame, opts) {
     var cards = frame.querySelectorAll(opts.cardSelector);
@@ -303,7 +320,6 @@
     });
   }
 
-  // ========= Trailer showcase =========
 
   function initVideoTrailerShowcase() {
     var frame = document.getElementById("videoSliderFrame");
@@ -324,7 +340,6 @@
     }
 
     function getFullscreenElement() {
-      // Creative Thing: Fullscreen API
       return document.fullscreenElement || document.webkitFullscreenElement || null;
     }
 
@@ -381,7 +396,6 @@
     }
 
     function exitDocumentFullscreen() {
-      // Creative Thing: Fullscreen API
       if (document.exitFullscreen) return document.exitFullscreen();
       if (document.webkitExitFullscreen) { document.webkitExitFullscreen(); return Promise.resolve(); }
       return Promise.resolve();
@@ -413,7 +427,6 @@
         if (!el) { tryAt(i + 1); return; }
         var result = null;
         try {
-          // Creative Thing: requestFullscreen (native + webkit)
           if (el.requestFullscreen) result = el.requestFullscreen();
           else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
           else { tryAt(i + 1); return; }
@@ -422,7 +435,6 @@
           tryAt(i + 1);
           return;
         }
-        // Creative Thing: Promise .catch for async fullscreen rejection
         if (result && typeof result.catch === "function") {
           result.catch(function () { tryAt(i + 1); });
         } else {
@@ -519,7 +531,6 @@
           if (media) {
             media.addEventListener("click", function (event) { event.stopPropagation(); });
           }
-          // Creative Thing: video play / pause / ended events
           video.addEventListener("play", function () {
             if (index !== api.getActiveIndex()) return;
             activateCard(card, index);
@@ -548,7 +559,6 @@
             if (index !== api.getActiveIndex() || !video) return;
             activateCard(card, index);
             var p = video.play();
-            // Creative Thing: Promise .catch for play() rejection
             if (p && typeof p.catch === "function") {
               p.catch(function () {
                 stopCard(card, index, false);
@@ -570,7 +580,6 @@
       onReset: function () { stopAll(true); }
     });
 
-    // Creative Thing: fullscreenchange / webkitfullscreenchange
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
     document.addEventListener("keydown", function (event) {
@@ -583,7 +592,6 @@
     return sliderApi;
   }
 
-  // ========= Bottom carousels =========
 
   function initCarousel(root) {
     var track = root.querySelector("[data-carousel-track]");
@@ -606,7 +614,6 @@
     var autoAdvance = null;
 
     if (total > 1) {
-      // Creative Thing: createDocumentFragment + cloneNode for repeated bands
       var fragment = document.createDocumentFragment();
       for (var band = 0; band < repeatBands; band += 1) {
         slides.forEach(function (slide) {
@@ -615,14 +622,14 @@
           fragment.appendChild(node);
         });
       }
-      track.innerHTML = ""; // Creative Thing: innerHTML (clearing track)
+      track.innerHTML = "";
       track.appendChild(fragment);
     }
 
     function getStep() {
       var style = window.getComputedStyle(track);
       var gap = parseFloat(style.columnGap || style.gap || "0");
-      return slides[0].getBoundingClientRect().width + gap; // Creative Thing: getBoundingClientRect
+      return slides[0].getBoundingClientRect().width + gap;
     }
 
     function clampIndex(index) {
@@ -646,11 +653,10 @@
       if (smooth === false) {
         var prevBehavior = track.style.scrollBehavior;
         track.style.scrollBehavior = "auto";
-        track.scrollLeft = targetLeft; // Creative Thing: scrollLeft
-        // Creative Thing: setTimeout(fn, 0) to restore scrollBehavior next tick
+        track.scrollLeft = targetLeft;
         window.setTimeout(function () { track.style.scrollBehavior = prevBehavior; }, 0);
       } else {
-        track.scrollTo({ left: targetLeft, behavior: "smooth" }); // Creative Thing: scrollTo smooth
+        track.scrollTo({ left: targetLeft, behavior: "smooth" });
       }
       renderDots();
     }
@@ -675,9 +681,8 @@
     }
 
     if (dotsWrap) {
-      dotsWrap.innerHTML = ""; // Creative Thing: innerHTML (clearing dots)
+      dotsWrap.innerHTML = "";
       slides.forEach(function (_, index) {
-        // Creative Thing: createElement + appendChild for dot buttons
         var dot = document.createElement("button");
         dot.type = "button";
         dot.setAttribute("aria-label", "Go to slide " + (index + 1));
@@ -728,7 +733,6 @@
 
     track.addEventListener("scroll", function () {
       if (dragging) return;
-      // Creative Thing: clearTimeout + setTimeout debouncing after scroll
       window.clearTimeout(track._scrollTimer);
       track._scrollTimer = window.setTimeout(function () {
         var s = getStep();
@@ -743,7 +747,6 @@
       normalize();
       goToVirtual(currentIndex, false);
     });
-    // Creative Thing: dragstart to suppress native image drag ghost
     track.addEventListener("dragstart", function (event) { event.preventDefault(); });
 
     goToVirtual(currentIndex, false);
@@ -760,11 +763,177 @@
     };
   }
 
-  // ========= Review form =========
+
+  function initReviewVueApp() {
+    var root = document.getElementById("reviewApp");
+    if (!root || !window.Vue || !window.Vue.createApp) return false;
+
+    function createEmptyReviewForm() {
+      return {
+        gamerTag: "",
+        email: "",
+        gameTitle: "",
+        rating: null,
+        reviewText: "",
+        hasSpoilers: false
+      };
+    }
+
+    window.Vue.createApp({
+      data: function () {
+        return {
+          reviewSteps: [
+            "Select the title you completed.",
+            "Choose an overall score from 1 to 5.",
+            "Write a detailed spoiler-safe review."
+          ],
+          games: [
+            { key: "death-stranding", title: "Death Stranding", genre: "Action / Delivery Adventure", platform: "PC / PlayStation", score: 9.1 },
+            { key: "gta5", title: "Grand Theft Auto V", genre: "Open World Action", platform: "PC / PlayStation / Xbox", score: 9.5 },
+            { key: "senren-banka", title: "Senren Banka", genre: "Visual Novel / Romance", platform: "PC", score: 8.7 },
+            { key: "resident-evil-7", title: "Resident Evil 7", genre: "Survival Horror", platform: "PC / PlayStation / Xbox", score: 9.0 },
+            { key: "nier-automata", title: "NieR:Automata", genre: "Action RPG", platform: "PC / PlayStation / Xbox / Switch", score: 9.3 },
+            { key: "cyberpunk-2077", title: "Cyberpunk 2077", genre: "Sci-Fi Open World RPG", platform: "PC / PlayStation / Xbox", score: 9.4 },
+            { key: "elden-ring", title: "Elden Ring", genre: "Action RPG", platform: "PC / PlayStation / Xbox", score: 10.0 },
+            { key: "stellar-blade", title: "Stellar Blade", genre: "Action Adventure", platform: "PlayStation", score: 8.9 },
+            { key: "terraria", title: "Terraria", genre: "Sandbox Survival Adventure", platform: "PC / Console / Mobile", score: 9.0 },
+            { key: "apex-legends", title: "Apex Legends", genre: "Hero Battle Royale FPS", platform: "PC / PlayStation / Xbox / Switch", score: 8.8 }
+          ],
+          ratings: [1, 2, 3, 4, 5],
+          limits: {
+            tagMin: 3,
+            tagMax: 20,
+            reviewMin: 30,
+            reviewMax: 900
+          },
+          form: createEmptyReviewForm(),
+          touched: {},
+          submitted: false,
+          successMessage: "",
+          recentReviews: []
+        };
+      },
+      computed: {
+        selectedGame: function () {
+          for (var i = 0; i < this.games.length; i += 1) {
+            if (this.games[i].key === this.form.gameTitle) return this.games[i];
+          }
+          return null;
+        },
+        fieldMessages: function () {
+          var messages = {};
+          var tag = this.form.gamerTag.trim();
+          var review = this.form.reviewText.trim();
+
+          if (!tag) messages.gamerTag = "Gamer Tag is required.";
+          else if (tag.length < this.limits.tagMin || tag.length > this.limits.tagMax) messages.gamerTag = "Gamer Tag must be between 3 and 20 characters.";
+          else if (!/^[A-Za-z0-9_]+$/.test(tag)) messages.gamerTag = "Gamer Tag can only use letters, numbers, and underscore.";
+
+          if (!this.form.email) messages.email = "Email is required.";
+          else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.form.email)) messages.email = "Please enter a valid email address.";
+
+          if (!this.form.gameTitle) messages.gameTitle = "Please choose a game title to review.";
+          if (!this.form.rating) messages.rating = "Please select an overall rating.";
+
+          if (!review) messages.reviewText = "Review text is required.";
+          else if (review.length < this.limits.reviewMin) messages.reviewText = "Review text must be at least 30 characters.";
+          else if (review.length > this.limits.reviewMax) messages.reviewText = "Review text must be 900 characters or fewer.";
+
+          return messages;
+        },
+        errorList: function () {
+          var order = ["gamerTag", "email", "gameTitle", "rating", "reviewText"];
+          var list = [];
+          for (var i = 0; i < order.length; i += 1) {
+            if (this.fieldMessages[order[i]]) list.push(this.fieldMessages[order[i]]);
+          }
+          return list;
+        },
+        hasErrors: function () {
+          return this.errorList.length > 0;
+        },
+        hasStarted: function () {
+          return Boolean(
+            this.form.gamerTag ||
+            this.form.email ||
+            this.form.gameTitle ||
+            this.form.rating ||
+            this.form.reviewText ||
+            this.form.hasSpoilers
+          );
+        },
+        canPublish: function () {
+          return this.hasStarted && !this.hasErrors;
+        },
+        reviewProgress: function () {
+          return Math.min((this.form.reviewText.length / this.limits.reviewMax) * 100, 100);
+        },
+        reviewCounterClass: function () {
+          return {
+            "is-short": this.form.reviewText.length > 0 && this.form.reviewText.trim().length < this.limits.reviewMin,
+            "is-full": this.form.reviewText.length >= this.limits.reviewMax
+          };
+        }
+      },
+      methods: {
+        markTouched: function (field) {
+          this.touched[field] = true;
+          if (this.successMessage) this.successMessage = "";
+        },
+        shouldShowError: function (field) {
+          return Boolean(this.fieldMessages[field] && (this.touched[field] || this.submitted));
+        },
+        fieldClass: function (field) {
+          return { "is-invalid": this.shouldShowError(field) };
+        },
+        submitReview: function () {
+          this.submitted = true;
+          this.touched = { gamerTag: true, email: true, gameTitle: true, rating: true, reviewText: true };
+          this.successMessage = "";
+
+          if (this.hasErrors) {
+            this.focusFirstInvalid();
+            return;
+          }
+
+          this.recentReviews.unshift({
+            id: Date.now(),
+            gamerTag: this.form.gamerTag,
+            gameTitle: this.selectedGame ? this.selectedGame.title : "Unknown Game",
+            rating: this.form.rating,
+            text: this.form.reviewText,
+            hasSpoilers: this.form.hasSpoilers
+          });
+          if (this.recentReviews.length > 3) this.recentReviews.pop();
+          this.successMessage = "Review published for this session.";
+        },
+        resetForm: function () {
+          this.form = createEmptyReviewForm();
+          this.touched = {};
+          this.submitted = false;
+          this.successMessage = "";
+        },
+        reviewExcerpt: function (text) {
+          var clean = text.trim();
+          return clean.length > 118 ? clean.slice(0, 115) + "..." : clean;
+        },
+        focusFirstInvalid: function () {
+          this.$nextTick(function () {
+            var first = root.querySelector(".is-invalid input, input.is-invalid, select.is-invalid, textarea.is-invalid");
+            if (first && typeof first.focus === "function") first.focus();
+          });
+        }
+      }
+    }).mount(root);
+
+    return true;
+  }
+
 
   function initReviewFormValidation() {
     var form = document.querySelector(".review-form");
     if (!form) return null;
+    if (form.hasAttribute("data-vue-managed")) return null;
     var summary = form.querySelector(".form-error-summary");
     if (!summary) return null;
 
@@ -853,13 +1022,13 @@
 
       if (errors.length === 0) {
         summary.hidden = true;
-        summary.innerHTML = ""; // Creative Thing: innerHTML (clearing summary)
+        summary.innerHTML = "";
       } else {
         var html = "<p>Please fix the following fields before submitting:</p><ul>";
         for (var k = 0; k < errors.length; k++) html += "<li>" + errors[k] + "</li>";
         html += "</ul>";
         summary.hidden = false;
-        summary.innerHTML = html; // Creative Thing: innerHTML (error list)
+        summary.innerHTML = html;
       }
 
       if (errors.length > 0 && shouldFocus) {
@@ -876,7 +1045,6 @@
 
     fields.forEach(function (f) {
       var container = f.key === "rating" ? f.el : f.el.closest(".field-group");
-      // Creative Thing: createElement + appendChild for error message nodes
       var msg = document.createElement("p");
       msg.className = "field-error-message";
       msg.setAttribute("data-error-for", f.key);
@@ -902,9 +1070,7 @@
     return { validateAll: validateAll };
   }
 
-  // ========= Table tooltip =========
 
-  // Creative Thing: async / await / fetch / try-catch for external JSON
   async function initTableGameTooltip() {
     var rows = document.querySelectorAll(".table-wrap tbody tr[data-game-key]");
     if (rows.length === 0) return;
@@ -919,7 +1085,6 @@
       return;
     }
 
-    // Creative Thing: createElement + innerHTML to build tooltip skeleton
     var tooltip = document.createElement("div");
     tooltip.className = "game-tooltip";
     tooltip.setAttribute("aria-hidden", "true");
@@ -951,7 +1116,6 @@
     var activeRow = null;
 
     function hide() {
-      // Creative Thing: clearTimeout
       window.clearTimeout(showTimer);
       showTimer = null;
       activeRow = null;
@@ -960,7 +1124,7 @@
 
     function positionTooltip(x, y) {
       var pad = 16;
-      var rect = tooltip.getBoundingClientRect(); // Creative Thing: getBoundingClientRect
+      var rect = tooltip.getBoundingClientRect();
       var left = x + 18;
       var top = y + 18;
       if (left + rect.width > window.innerWidth - pad) left = x - rect.width - 18;
@@ -994,7 +1158,6 @@
         window.clearTimeout(showTimer);
         tooltip.classList.remove("is-visible");
         activeRow = row;
-        // Creative Thing: setTimeout for delayed tooltip reveal
         showTimer = window.setTimeout(function () { showFor(row); }, 800);
       });
       row.addEventListener("mouseout", function (event) {
@@ -1003,9 +1166,9 @@
       });
     });
     window.addEventListener("scroll", hide);
+    window.addEventListener("comparison-table:collapse", hide);
   }
 
-  // ========= Custom table scrollbar =========
 
   function initTableScrollbar() {
     var wrap = document.querySelector(".table-wrap");
@@ -1020,8 +1183,7 @@
     var dragOffset = 0;
 
     function getMetrics() {
-      var trackWidth = track.clientWidth; // Creative Thing: clientWidth
-      // Creative Thing: scrollWidth / clientWidth
+      var trackWidth = track.clientWidth;
       var overflow = Math.max(wrap.scrollWidth - wrap.clientWidth, 0);
       var thumbWidth = overflow > 0
         ? Math.max((trackWidth * wrap.clientWidth) / wrap.scrollWidth, 72)
@@ -1050,7 +1212,6 @@
       if (event.button !== 0) return;
       if (shell.classList.contains("is-disabled")) return;
       dragging = true;
-      // Creative Thing: getBoundingClientRect
       dragOffset = event.clientX - thumb.getBoundingClientRect().left;
       shell.classList.add("is-dragging");
       event.preventDefault();
@@ -1076,7 +1237,6 @@
 
     wrap.addEventListener("scroll", syncThumb);
     window.addEventListener("resize", syncThumb);
-    // Creative Thing: ResizeObserver for layout-driven resync
     if (window.ResizeObserver) {
       var resizeObserver = new ResizeObserver(syncThumb);
       resizeObserver.observe(wrap);
@@ -1087,13 +1247,61 @@
     return { sync: syncThumb };
   }
 
-  // ========= Boot =========
+  function initComparisonTableCollapse(tableScrollbar) {
+    var section = document.getElementById("comparison");
+    if (!section) return null;
+
+    var toggle = section.querySelector("[data-table-toggle]");
+    var panel = section.querySelector("[data-table-collapse]");
+    var label = toggle ? toggle.querySelector(".table-toggle-label") : null;
+    var tableWrap = section.querySelector(".table-wrap");
+    if (!toggle || !panel) return null;
+
+    var originalTabIndex = tableWrap ? tableWrap.getAttribute("tabindex") : null;
+
+    function syncScrollbarAfterOpen() {
+      if (!tableScrollbar || typeof tableScrollbar.sync !== "function") return;
+      window.requestAnimationFrame(function () {
+        tableScrollbar.sync();
+        window.setTimeout(function () { tableScrollbar.sync(); }, 430);
+      });
+    }
+
+    function setOpen(open) {
+      section.classList.toggle("is-table-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if (label) label.innerText = open ? "Hide Table" : "Show Table";
+
+      if (tableWrap) {
+        if (open) {
+          if (originalTabIndex === null) tableWrap.removeAttribute("tabindex");
+          else tableWrap.setAttribute("tabindex", originalTabIndex);
+        } else {
+          tableWrap.setAttribute("tabindex", "-1");
+        }
+      }
+
+      if ("inert" in panel) panel.inert = !open;
+      if (open) syncScrollbarAfterOpen();
+      else window.dispatchEvent(new Event("comparison-table:collapse"));
+    }
+
+    setOpen(section.classList.contains("is-table-open"));
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    return { setOpen: setOpen };
+  }
+
 
   initSideNav();
   initScrollProgress();
   initScrollSpy();
   initTableGameTooltip();
-  initTableScrollbar();
+  var tableScrollbar = initTableScrollbar();
+  initComparisonTableCollapse(tableScrollbar);
 
   var carouselInstances = [];
   document.querySelectorAll("[data-carousel]").forEach(function (root) {
@@ -1107,12 +1315,12 @@
     if (sliderList[si]) sliders.push(sliderList[si]);
   }
 
-  initReviewFormValidation();
+  var reviewVueMounted = initReviewVueApp();
+  if (!reviewVueMounted) initReviewFormValidation();
 
   document.querySelectorAll("[data-home-link]").forEach(function (link) {
     link.addEventListener("click", function (event) {
       event.preventDefault();
-      // Creative Thing: scrollTo smooth
       window.scrollTo({ top: 0, behavior: "smooth" });
       carouselInstances.forEach(function (c) { c.goTo(0, false); });
       sliders.forEach(function (s) { s.reset(); });
