@@ -213,7 +213,8 @@ h1, h2, h3, h4, h5, h6,
   flex-shrink: 0;
   transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
-.nav-wrap > .nav-toggle { display: inline-flex; }
+/* Hamburger: visible only ≤1024px (same breakpoint as hiding .top-nav). */
+.nav-wrap > .nav-toggle { display: none; }
 .nav-toggle:hover, .nav-toggle:focus-visible {
   border-color: var(--accent);
   background: rgba(56, 230, 255, 0.08);
@@ -1804,6 +1805,7 @@ input:focus, select:focus, textarea:focus {
 
 @media (max-width: 1024px) {
   .top-nav { display: none; }
+  .nav-wrap > .nav-toggle { display: inline-flex; }
 }
 
 @media (max-width: 760px) {
