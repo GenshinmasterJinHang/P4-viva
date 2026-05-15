@@ -43,37 +43,37 @@
       </button>
     </div>
     <ul class="side-nav-list">
-      <li style="transition-delay: 0.06s">
+      <li>
         <a href="#home-showcase" data-home-link>
           <img src="asset/icon/home.png" alt="" class="nav-icon">
           <span>Home</span>
         </a>
       </li>
-      <li style="transition-delay: 0.11s">
+      <li>
         <a href="#article">
           <img src="asset/icon/article.png" alt="" class="nav-icon">
           <span>Article</span>
         </a>
       </li>
-      <li style="transition-delay: 0.16s">
+      <li>
         <a href="#comparison">
           <img src="asset/icon/table.png" alt="" class="nav-icon">
           <span>Comparison</span>
         </a>
       </li>
-      <li style="transition-delay: 0.21s">
+      <li>
         <a href="#games">
           <img src="asset/icon/game1.png" alt="" class="nav-icon">
           <span>Games</span>
         </a>
       </li>
-      <li style="transition-delay: 0.26s">
+      <li>
         <a href="#trailers">
           <img src="asset/icon/trailer.png" alt="" class="nav-icon">
           <span>Trailers</span>
         </a>
       </li>
-      <li style="transition-delay: 0.31s">
+      <li>
         <a href="#submit-review">
           <img src="asset/icon/review.png" alt="" class="nav-icon">
           <span>Submit Review</span>
@@ -263,16 +263,16 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr data-game-key="death-stranding"><td>Death Stranding</td><td>Action / Delivery Adventure</td><td>PC / PlayStation</td><td>2019</td><td>Photoreal Terrain Cinematics</td><td class="score">9.1</td></tr>
-                  <tr data-game-key="gta5"><td>GTA5</td><td>Open World Action</td><td>PC / PlayStation / Xbox</td><td>2013</td><td>Urban Sandbox Realism</td><td class="score">9.5</td></tr>
-                  <tr data-game-key="senren-banka"><td>Senren Banka</td><td>Visual Novel / Romance</td><td>PC</td><td>2016</td><td>Anime Stylized Narrative Art</td><td class="score">8.7</td></tr>
-                  <tr data-game-key="resident-evil-7"><td>Resident Evil 7</td><td>Survival Horror</td><td>PC / PlayStation / Xbox</td><td>2017</td><td>Claustrophobic Horror Realism</td><td class="score">9.0</td></tr>
-                  <tr data-game-key="nier-automata"><td>NieR:Automata</td><td>Action RPG</td><td>PC / PlayStation / Xbox / Switch</td><td>2017</td><td>Dystopian Sci-Fi Poetry</td><td class="score">9.3</td></tr>
-                  <tr data-game-key="cyberpunk-2077"><td>Cyberpunk 2077</td><td>Sci-Fi Open World RPG</td><td>PC / PlayStation / Xbox</td><td>2020</td><td>Neon City + Path Tracing</td><td class="score">9.4</td></tr>
                   <tr class="top-pick" data-game-key="elden-ring"><td>Elden Ring <span class="table-badge">Top Pick</span></td><td>Action RPG</td><td>PC / PlayStation / Xbox</td><td>2022</td><td>Mythic Dark Fantasy</td><td class="score">10.0</td></tr>
-                  <tr data-game-key="stellar-blade"><td>Stellar Blade</td><td>Action Adventure</td><td>PlayStation</td><td>2024</td><td>Stylized Sci-Fi Combat</td><td class="score">8.9</td></tr>
+                  <tr data-game-key="gta5"><td>GTA5</td><td>Open World Action</td><td>PC / PlayStation / Xbox</td><td>2013</td><td>Urban Sandbox Realism</td><td class="score">9.5</td></tr>
+                  <tr data-game-key="cyberpunk-2077"><td>Cyberpunk 2077</td><td>Sci-Fi Open World RPG</td><td>PC / PlayStation / Xbox</td><td>2020</td><td>Neon City + Path Tracing</td><td class="score">9.4</td></tr>
+                  <tr data-game-key="nier-automata"><td>NieR:Automata</td><td>Action RPG</td><td>PC / PlayStation / Xbox / Switch</td><td>2017</td><td>Dystopian Sci-Fi Poetry</td><td class="score">9.3</td></tr>
+                  <tr data-game-key="death-stranding"><td>Death Stranding</td><td>Action / Delivery Adventure</td><td>PC / PlayStation</td><td>2019</td><td>Photoreal Terrain Cinematics</td><td class="score">9.1</td></tr>
+                  <tr data-game-key="resident-evil-7"><td>Resident Evil 7</td><td>Survival Horror</td><td>PC / PlayStation / Xbox</td><td>2017</td><td>Claustrophobic Horror Realism</td><td class="score">9.0</td></tr>
                   <tr data-game-key="terraria"><td>Terraria</td><td>Sandbox Survival Adventure</td><td>PC / Console / Mobile</td><td>2011</td><td>Pixel Art Exploration</td><td class="score">9.0</td></tr>
+                  <tr data-game-key="stellar-blade"><td>Stellar Blade</td><td>Action Adventure</td><td>PlayStation</td><td>2024</td><td>Stylized Sci-Fi Combat</td><td class="score">8.9</td></tr>
                   <tr data-game-key="apex-legends"><td>Apex Legends</td><td>Hero Battle Royale FPS</td><td>PC / PlayStation / Xbox / Switch</td><td>2019</td><td>Fast Tactical Futurism</td><td class="score">8.8</td></tr>
+                  <tr data-game-key="senren-banka"><td>Senren Banka</td><td>Visual Novel / Romance</td><td>PC</td><td>2016</td><td>Anime Stylized Narrative Art</td><td class="score">8.7</td></tr>
                 </tbody>
               </table>
             </div>
@@ -692,7 +692,7 @@
                   <label for="review-text">Your Review</label>
                   <textarea id="review-text" name="review-text" rows="6" placeholder="Discuss the gameplay loop, visual quality, pacing, and standout moments..." autocomplete="off" minlength="30" maxlength="900" required v-model="form.reviewText" v-bind:class="fieldClass('reviewText')" v-bind:aria-invalid="shouldShowError('reviewText') ? 'true' : 'false'" v-on:input="markTouched('reviewText')"></textarea>
                   <div class="review-progress" aria-hidden="true" v-show="form.reviewText.length > 0">
-                    <span v-bind:style="{ width: reviewProgress + '%' }"></span>
+                    <progress v-bind:value="form.reviewText.length" v-bind:max="limits.reviewMax"></progress>
                   </div>
                   <p class="review-counter" v-bind:class="reviewCounterClass" v-show="form.reviewText.length > 0">{{ form.reviewText.length }} / {{ limits.reviewMax }} characters</p>
                   <p class="field-error-message" v-show="shouldShowError('reviewText')">{{ fieldMessages.reviewText }}</p>

@@ -270,6 +270,12 @@ h1, h2, h3, h4, h5, h6,
   opacity: 0;
   transition: transform 0.34s ease, opacity 0.34s ease;
 }
+.side-nav-list li:nth-child(1) { transition-delay: 0.06s; }
+.side-nav-list li:nth-child(2) { transition-delay: 0.11s; }
+.side-nav-list li:nth-child(3) { transition-delay: 0.16s; }
+.side-nav-list li:nth-child(4) { transition-delay: 0.21s; }
+.side-nav-list li:nth-child(5) { transition-delay: 0.26s; }
+.side-nav-list li:nth-child(6) { transition-delay: 0.31s; }
 .side-nav.open .side-nav-list li {
   transform: translateX(0);
   opacity: 1;
@@ -1622,12 +1628,28 @@ input:focus, select:focus, textarea:focus {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
 }
-.review-progress span {
+.review-progress progress {
   display: block;
+  width: 100%;
   height: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.review-progress progress::-webkit-progress-bar {
+  border-radius: inherit;
+  background: transparent;
+}
+.review-progress progress::-webkit-progress-value {
   border-radius: inherit;
   background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
   transition: width 0.2s ease;
+}
+.review-progress progress::-moz-progress-bar {
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
 }
 .review-counter {
   margin: 0;
