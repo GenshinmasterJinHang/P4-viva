@@ -1271,7 +1271,7 @@
       section.classList.toggle("is-table-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       panel.setAttribute("aria-hidden", open ? "false" : "true");
-      if (label) label.innerText = open ? "Hide Table" : "Show Table";
+      if (label) label.innerText = open ? "Hide Top" : "Show Top";
 
       if (tableWrap) {
         if (open) {
